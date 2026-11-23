@@ -4,7 +4,7 @@ title: "Einen smarten Adventskranz bauen"
 date: 2024-11-23 08:03:24
 categories: Dashboard
 tags: [Adventskranz, ESPHome, D1 Mini, Home Assistant, Automatisierung, DIY Smart Home, Weihnachtsdeko, Mikrocontroller, Smarte Beleuchtung, Advent]
-description: "Hier zeige ich, wie ich mit ESPHome und einem D1 Mini Microcontroller meinen Adventskranz smart gemacht habe"
+description: "Hier zeige ich, wie ich mit ESPHome und einem D1 Mini Mikrocontroller meinen Adventskranz smart gemacht habe"
 image: /img/blog/smarter_Adventkranz/blog-post-smarter-adventskranz.png
 published: true
 ---
@@ -25,7 +25,7 @@ published: true
 <ol>
     <li>Einen künstlichen, optisch ansprechenden Kranz</li>
     <li>Vier batteriebetriebene Echtwachs-Kerzen</li>
-    <li>Eine batteriebetriebene Lichterkette (1m)</li>
+    <li>Eine batteriebetriebene Lichterkette (1 m)</li>
     <li>Einen ESP32-Mikrocontroller</li>
     <li>Ein Netzteil und ein Micro-USB-Kabel</li>
     <li>Ein paar Klemmen und Draht</li>
@@ -44,8 +44,19 @@ published: true
 <h3>Schritt 2. Kerzen verdrahten</h3>
 
 <p>
-    Als alle Teile zuhause angekommen waren, habe ich mich daran gemacht, die Kerzen für den Anschluss an den Mikrocontroller vorzubereiten.
-    Dazu habe ich seitlich ein kleines Loch gebohrt, welches direkt in die Batteriekammer führte. In dieses Loch habe ich zwei Drähte mit 0,5 mm (Farbe schwarz und grün) eingeführt und um die Kerze nicht auseinandernehmen zu müssen, habe ich die Drähte einfach an die Batteriekontakte gelötet. Den Schalter der Kerze habe ich bei allen fix auf <strong>"on"</strong> gelassen. Die einmetrige Lichterkette habe ich von der Batteriebox getrennt und die Adern des Kabels für den Anschluss an den Microcontroller vorbereitet.
+    Als alle Teile zu Hause angekommen waren, habe ich mich daran gemacht, die Kerzen für den Anschluss an den Mikrocontroller vorzubereiten.
+    Dazu habe ich seitlich ein kleines Loch gebohrt, welches direkt in die Batteriekammer führte. In dieses Loch habe ich zwei Drähte mit 0,5 mm² Querschnitt (schwarz und grün) eingeführt. Um die Kerze nicht auseinandernehmen zu müssen, habe ich die Drähte direkt an die Batteriekontakte gelötet. Den Schalter der Kerze habe ich bei allen fix auf <strong>"on"</strong> gelassen. Die einen Meter lange Lichterkette habe ich von der Batteriebox getrennt und die Adern des Kabels für den Anschluss an den Mikrocontroller vorbereitet.
+</p>
+
+<h4>So funktioniert die Stromversorgung ohne Batterien</h4>
+<p>
+    Jede meiner vier LED-Kerzen und auch die Lichterkette wurde ursprünglich mit jeweils zwei 1,5-V-AA-Batterien betrieben. Das ergibt 3 Volt pro Verbraucher. Für den Umbau habe ich die Batterien entfernt und stattdessen die vorhandenen Batterieanschlüsse mit dem ESP32 verbunden.
+</p>
+<p>
+    Die Plusleitung jeder Kerze und der Lichterkette ist mit einem eigenen GPIO-Ausgang verbunden. Die Minusleitungen sind gemeinsam mit GND (Masse) des Mikrocontrollers verbunden. Sobald ESPHome einen Ausgang auf <strong>HIGH</strong> schaltet, liegen dort ungefähr 3,3 Volt an und die jeweilige Kerze oder Lichterkette leuchtet. Bei <strong>LOW</strong> wird sie wieder ausgeschaltet. So kann ich jeden Verbraucher einzeln steuern, ganz ohne Relais.
+</p>
+<p>
+    <strong>Wichtig für den Nachbau:</strong> Ein GPIO-Ausgang ist keine normale Stromversorgung. Diese direkte Verdrahtung ist nur für Verbraucher mit sehr geringer Stromaufnahme geeignet. Prüft deshalb vor dem Anschluss, wie viel Strom eure Kerzen und die Lichterkette benötigen. Falls sie zu viel Strom ziehen, ist eine geeignete Treiberstufe (z. B. mit MOSFET) und eine passende Stromversorgung erforderlich.
 </p>
 
 <div class="columns is-centered">
@@ -78,9 +89,9 @@ published: true
 <h3>Schritt 3. Platine löten</h3>
 
 <p>
-    Um auch in der Zukunft noch zu wissen, wie ich den Microcontroller verdrahtet habe, zeichnete ich mir ein Schema in <strong>fritzing</strong>.<br> 
-    Dieses Schema und das Pinout des Microcontrollers könnt ihr euch hier ansehen und bei Bedarf als PDF herunterladen. Um die Kerzen nicht immmer vom Microcontroller abklemmen zu müssen, habe ich mir Klemmen mit Stecker besorgt und diese dann, für mich übersichtlich, auf der Platine angeordnet.<br> 
-    Verdrahtet habe ich die Platine mit 0,5mm² Drähten in verschiedenen Farben. Der Microcontroller selbst, ist nicht fix auf die Platine gelötet, sondern auch mit Steckleisten versehen um ihn bei Bedarf ohne Umstände tauschen zu können.
+    Um auch in der Zukunft noch zu wissen, wie ich den Mikrocontroller verdrahtet habe, zeichnete ich mir ein Schema in <strong>Fritzing</strong>.<br> 
+    Dieses Schema und das Pinout des Mikrocontrollers könnt ihr euch hier ansehen und bei Bedarf als PDF herunterladen. Um die Kerzen nicht immer vom Mikrocontroller abklemmen zu müssen, habe ich mir Klemmen mit Stecker besorgt und diese dann, für mich übersichtlich, auf der Platine angeordnet.<br> 
+    Verdrahtet habe ich die Platine mit 0,5-mm²-Drähten in verschiedenen Farben. Der Mikrocontroller selbst ist nicht fest auf die Platine gelötet, sondern ebenfalls mit Steckleisten versehen, um ihn bei Bedarf problemlos tauschen zu können.
 </p>
 
 <div class="columns is-centered">
@@ -130,10 +141,10 @@ published: true
 <h3>Schritt 4. ESPHome Programmierung</h3>
 
 <p>
-    Als nächstes ging es um die Programmierung. Ich habe den Microcontroller mit einem Mikro-USB-Kabel für Datenübertragung an meinen Arbeits-PC angeschlossen. Dann habe ich Home Assistant in meinem Google Chrome Browser geöffnet, da ich festgestellt habe, das es bei anderen Browsern vermehrt Probleme mit den USB-Treibern bei der Installation von ESP Modulen gibt. In Home Assistant habe ich dann in ESPHome ein neuse Gerät eingebunden und dieses mit folgendem Code konfiguriert.
+    Als Nächstes ging es um die Programmierung. Ich habe den Mikrocontroller mit einem Micro-USB-Kabel zur Datenübertragung an meinen Arbeits-PC angeschlossen. Dann habe ich Home Assistant im Google-Chrome-Browser geöffnet, da ich festgestellt habe, dass es bei anderen Browsern vermehrt Probleme mit den USB-Treibern bei der Installation von ESP-Modulen gibt. In Home Assistant habe ich dann in ESPHome ein neues Gerät eingebunden und dieses mit folgendem Code konfiguriert.
 </p>
 <p>
-    Eine kurze Beschreibung wie man in ESPHome ein Gerät hinzufügt, findest du im ⬇️ Dropdown ⬇️
+    Eine kurze Beschreibung, wie man in ESPHome ein Gerät hinzufügt, findest du im ⬇️ Dropdown ⬇️
 </p>
 
 <div class="shb-dropdown">
@@ -246,8 +257,8 @@ output:
 </div>
 
 <p>
-    Nachdem der Microcontroller mit dem Programm konfiguriert wurde, ging es an das Testen.<br>
-    Ich habe die Kerzen und die Lichterkette angeschlossen, den Microcontroller über ein Micro-USB-Kabel mit Strom versorgt und dann im Browser die VISIT-Seite geöffnet. Hier kann mann alle konfigurierten Schalter betätigen und so die Funktion kontrollieren.
+    Nachdem der Mikrocontroller mit dem Programm konfiguriert wurde, ging es an das Testen.<br>
+    Ich habe die Kerzen und die Lichterkette angeschlossen, den Mikrocontroller über ein Micro-USB-Kabel mit Strom versorgt und dann im Browser die VISIT-Seite geöffnet. Hier kann man alle konfigurierten Schalter betätigen und so die Funktion kontrollieren.
 </p>
 
 <div class="columns is-centered">
@@ -263,16 +274,16 @@ output:
 <h3>Schritt 5. Kalender einrichten</h3>
 
 <p>
-    Da ich den Adventskranz vollautomatisch betreiben möchte, habe ich mir einen Kalender mit den Advent-Tagen erstellt. Bei uns bleibt der Weihnachtsbaum und auch der Adventskranz bis zum 6.Jänner stehen.<br>
+    Da ich den Adventskranz vollautomatisch betreiben möchte, habe ich mir einen Kalender mit den Advent-Tagen erstellt. Bei uns bleibt der Weihnachtsbaum und auch der Adventskranz bis zum 6. Jänner stehen.<br>
     Aus diesem Grund hat dieser Kalender folgende Einträge:
 </p>
 
 <ul>
-    <li><strong>1.Advent</strong>: Jählich ab dem 1. Adventsonnstag</li>
-    <li><strong>2.Advent</strong>: Jählich ab dem 2. Adventsonnstag</li>
-    <li><strong>3.Advent</strong>: Jählich ab dem 3. Adventsonnstag</li>
-    <li><strong>4.Advent</strong>: Jählich ab dem 4. Adventsonnstag</li>
-    <li><strong>XMAS</strong>: Jählich ab dem 24.Dezember bis zum 6.Jänner</li>
+    <li><strong>1.Advent</strong>: Jährlich ab dem 1. Adventssonntag</li>
+    <li><strong>2.Advent</strong>: Jährlich ab dem 2. Adventssonntag</li>
+    <li><strong>3.Advent</strong>: Jährlich ab dem 3. Adventssonntag</li>
+    <li><strong>4.Advent</strong>: Jährlich ab dem 4. Adventssonntag</li>
+    <li><strong>XMAS</strong>: Jährlich ab dem 24. Dezember bis zum 6. Jänner</li>
 </ul>
 
 <p>
@@ -298,7 +309,7 @@ Du kannst dir hier die Einträge der nächsten 10 Jahre des Kalenders ansehen un
 
 <p>
     Diesen Kalender habe ich in Home Assistant eingerichtet, um ihn für Automatisierungen und Templates zu nutzen.<br>
-    Wenn du wissen möchtest, wie man auf einfachem Weg in Home Assistant einen Kalender einrichtet, sieh in den ⬇️ Dropdown ⬇️
+    Wenn du wissen möchtest, wie man auf einfachem Weg in Home Assistant einen Kalender einrichtet, sieh dir das ⬇️ Dropdown ⬇️ an.
 </p>
 
 <div class="shb-dropdown">
@@ -347,7 +358,7 @@ Du kannst dir hier die Einträge der nächsten 10 Jahre des Kalenders ansehen un
 <h3>Schritt 6. Helfer Template anlegen</h3>
 
 <p>
-Um eine Anzeige in Home Assistant zu haben, welcher Status des Kalenders gerade zutrifft, habe ich ein Template angelegt, welches einen Sensor erstellt.
+Damit ich in Home Assistant sehen kann, welcher Kalenderstatus gerade aktiv ist, habe ich ein Template angelegt, das einen Sensor erstellt.
 </p>
 <p>
 Auch hierzu findest du eine Beschreibung im ⬇️ Dropdown ⬇️
@@ -419,7 +430,7 @@ FEHLER
 <h3>Schritt 7. Automatisierung</h3>
 
 <p>
-    Die Automatisierung war der letzte Schritt. Ich wollte einen Schalter, welcher den Adventskranz ein und aus schaltet. Welche und wieviele der Kerzen dabei eingeschaltet werden, übernimmt die Automatisierung.
+    Die Automatisierung war der letzte Schritt. Ich wollte einen Schalter, welcher den Adventskranz ein- und ausschaltet. Welche und wie viele der Kerzen dabei eingeschaltet werden, übernimmt die Automatisierung.
 </p>
 
 <p>
@@ -474,7 +485,7 @@ Wie man einen Helfer-Schalter anlegt, findest du im ⬇️ Dropdown ⬇️
 </div>
 
 <p>
-    Mit den Entitäten des ESP, des Kalender-Templates und des Schalters, konnte ich dann folgende Automatisierung anlegen.
+    Mit den Entitäten des ESP, des Kalender-Templates und des Schalters konnte ich dann folgende Automatisierung anlegen.
 </p>
 
 <div class="advent-container">
@@ -613,7 +624,7 @@ mode: single
 <p>
     Nach der Installation der Automatisierung ging es an den Zusammenbau des Adventskranzes und an das Testen.
     <br>
-    In den Etwicklerwerkzeugen ist es sehr einfach, für kurze Zeit die Kalenderdaten nach eigenen Bedürfnissen zu setzen. Ich habe bei Zustand <strong>on</strong> und bei <strong>message: 4.Advent</strong> eingetragen und dann auf <strong>ZUSTAND SETZEN</strong> geklickt. Dann auf meinem neu erstelltem Dashboard die Funktionen gestestet.<br>
+    In den Entwicklerwerkzeugen ist es sehr einfach, für kurze Zeit die Kalenderdaten nach eigenen Bedürfnissen zu setzen. Ich habe bei Zustand <strong>on</strong> und bei <strong>message: 4.Advent</strong> eingetragen und dann auf <strong>ZUSTAND SETZEN</strong> geklickt. Anschließend habe ich die Funktionen auf meinem neu erstellten Dashboard getestet.<br>
     Alles funktionierte zur vollsten Zufriedenheit.
 </p>
 
@@ -704,11 +715,11 @@ kein
 {% set HEILIGABEND = (12, 24) %}
 {% set ADVENTTAG = (now().month, now().day) %}
 {% if ADVENTTAG >= (12, 1) and ADVENTTAG <= HEILIGABEND and ADVENTMONAT == now().month and (24 - now().day) >= 2 %}
-Es sind noch {{ 24 - now().day }} Tage bis Heligabend!
+Es sind noch {{ 24 - now().day }} Tage bis Heiligabend!
 {% elif ADVENTTAG >= (12, 1) and ADVENTTAG <= HEILIGABEND and ADVENTMONAT == now().month and (24 - now().day) == 1 %}
 Nur noch 1 Tag bis Heiligabend!
 {% elif ADVENTTAG >= (12, 1) and ADVENTTAG <= HEILIGABEND and ADVENTMONAT == now().month and (24 - now().day) == 0 %}
-Heute ist Heilgabend! Fröhliche Weihnachten!
+Heute ist Heiligabend! Fröhliche Weihnachten!
 {% else%}
 
 {% endif %}
