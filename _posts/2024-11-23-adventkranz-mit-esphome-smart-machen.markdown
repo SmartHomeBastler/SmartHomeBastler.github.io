@@ -621,6 +621,23 @@ mode: single
     </code></pre>
 </div>
 
+<h4>So nutze ich den Adventskranz im Alltag</h4>
+<p>
+    Den Helferschalter <strong>Adventskranz</strong> schalte ich übrigens nicht jedes Mal von Hand. Ich habe ihn in meine bestehenden Smart-Home-Routinen eingebunden:
+</p>
+<ul>
+    <li><strong>Alarmanlage scharfschalten:</strong> Der Adventskranz wird ausgeschaltet.</li>
+    <li><strong>Alarmanlage unscharfschalten:</strong> Der Adventskranz wird eingeschaltet.</li>
+    <li><strong>Gute Nacht:</strong> Der Adventskranz wird ausgeschaltet.</li>
+    <li><strong>Guten Morgen:</strong> Der Adventskranz wird wieder eingeschaltet.</li>
+</ul>
+<p>
+    So läuft das Ganze im Alltag automatisch mit. Bei jedem Einschalten des Helfers prüft die oben gezeigte Automatisierung den aktuellen Adventstatus und schaltet die dazu passenden Kerzen sowie die Lichterkette ein. Dadurch muss ich weder an das Ein- und Ausschalten denken noch selbst die richtige Anzahl an Kerzen auswählen.
+</p>
+<p>
+    <strong>Hinweis:</strong> Die Kalenderprüfung erfolgt beim Einschalten des Helfers. Sollte der Adventstatus wechseln, während der Kranz dauerhaft eingeschaltet bleibt, wird die Kerzenanzahl erst beim nächsten Einschalten aktualisiert.
+</p>
+
 <p>
     Nach der Installation der Automatisierung ging es an den Zusammenbau des Adventskranzes und an das Testen.
     <br>
