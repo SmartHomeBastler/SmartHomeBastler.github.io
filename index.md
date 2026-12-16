@@ -3,8 +3,8 @@ title: Herzlich willkommen beim Smart Home Bastler
 subtitle: Auf dieser Website dreht sich alles um Code-Snippets, Codegeneratoren und Code-Vorlagen
 layout: page
 show_sidebar: true
-meeting_title: "2026.12"
-meeting_date: "10-12-2026"  # Eingabe im DD-MM-YYYY Format
+meeting_title: "2027.1"
+meeting_date: "14-01-2027"  # Eingabe im DD-MM-YYYY Format
 meeting_time: "18:00"       # Eingabe im HH:mm Format
 ---
 <div class="page-content">
